@@ -1,0 +1,172 @@
+---
+const services = [
+	{
+		icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h4a2 2 0 012 2v2H8V5z"></path>
+		</svg>`,
+		title: "Plant Consultation",
+		description: "Expert advice on plant selection, placement, and care tailored to your specific space and lifestyle needs.",
+		features: ["Personalized plant recommendations", "Space assessment", "Care instructions", "Follow-up support"]
+	},
+	{
+		icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+		</svg>`,
+		title: "Office Greenery",
+		description: "Transform your workplace with carefully selected plants that improve air quality and boost productivity.",
+		features: ["Air-purifying plants", "Low-maintenance options", "Professional installation", "Maintenance packages"]
+	},
+	{
+		icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+		</svg>`,
+		title: "Home Design",
+		description: "Create stunning indoor gardens and plant arrangements that complement your home's aesthetic perfectly.",
+		features: ["Custom plant arrangements", "Interior design integration", "Seasonal updates", "Style consultation"]
+	},
+	{
+		icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+		</svg>`,
+		title: "Plant Care",
+		description: "Comprehensive care services to keep your plants healthy and thriving year-round.",
+		features: ["Regular maintenance visits", "Health assessments", "Pruning and repotting", "Emergency plant rescue"]
+	},
+	{
+		icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+		</svg>`,
+		title: "Education",
+		description: "Learn the art of plant care through our workshops and educational programs for all skill levels.",
+		features: ["Hands-on workshops", "Plant care guides", "Troubleshooting sessions", "Seasonal care tips"]
+	},
+	{
+		icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+			<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+		</svg>`,
+		title: "Delivery & Setup",
+		description: "Professional delivery and installation services to ensure your plants arrive safely and thrive from day one.",
+		features: ["Same-day delivery", "Professional installation", "Plant positioning", "Initial care instructions"]
+	}
+];
+---
+
+<section id="services" class="py-20 bg-gradient-to-b from-white to-sage-50">
+	<div class="max-w-7xl mx-auto px-6">
+		<div class="text-center mb-16">
+			<h2 class="text-4xl md:text-5xl font-bold text-forest-900 mb-6 font-playfair">
+				Our Services
+			</h2>
+			<p class="text-xl text-forest-700 max-w-3xl mx-auto leading-relaxed">
+				From consultation to care, we provide comprehensive plant services to help you create and maintain your perfect green sanctuary
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+			{services.map((service, index) => (
+				<div class="group bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 service-card border border-sage-100" style={`animation-delay: ${index * 150}ms`}>
+					<div class="flex items-center mb-6">
+						<div class="w-16 h-16 bg-gradient-to-br from-emerald-500 to-sage-600 rounded-2xl flex items-center justify-center text-white group-hover:scale-110 transition-transform duration-300">
+							<Fragment set:html={service.icon} />
+						</div>
+						<h3 class="text-xl font-semibold text-forest-900 ml-4 font-playfair">{service.title}</h3>
+					</div>
+					
+					<p class="text-forest-700 mb-6 leading-relaxed">{service.description}</p>
+					
+					<ul class="space-y-3 mb-6">
+						{service.features.map((feature) => (
+							<li class="flex items-center text-sage-700">
+								<svg class="w-4 h-4 text-emerald-500 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+									<path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+								</svg>
+								<span>{feature}</span>
+							</li>
+						))}
+					</ul>
+					
+					<button 
+						data-name="learn-more-service-button" 
+						data-description="Learn more about this specific service"
+						class="group/btn w-full bg-gradient-to-r from-emerald-500 to-sage-600 text-white py-3 rounded-xl font-semibold hover:from-emerald-600 hover:to-sage-700 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+					>
+						<span>Learn More</span>
+						<svg class="w-4 h-4 group-hover/btn:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+							<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+						</svg>
+					</button>
+				</div>
+			))}
+		</div>
+
+		<!-- Call to Action -->
+		<div class="mt-16 text-center bg-gradient-to-r from-emerald-500 to-sage-600 rounded-3xl p-12 text-white">
+			<h3 class="text-3xl md:text-4xl font-bold mb-4 font-playfair">Ready to Transform Your Space?</h3>
+			<p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+				Let our experts help you create the perfect green environment tailored to your needs and lifestyle
+			</p>
+			<div class="flex flex-col sm:flex-row gap-4 justify-center">
+				<button 
+					data-name="schedule-consultation-button" 
+					data-description="Schedule a consultation with plant experts"
+					class="bg-white text-emerald-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-sage-50 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+				>
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+					</svg>
+					<span>Schedule Consultation</span>
+				</button>
+				<button 
+					data-name="contact-us-button" 
+					data-description="Contact us for more information"
+					class="border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-emerald-600 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+				>
+					<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+					</svg>
+					<span>Contact Us</span>
+				</button>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	@keyframes slide-up {
+		0% {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	
+	.service-card {
+		animation: slide-up 0.6s ease-out forwards;
+		opacity: 0;
+	}
+</style>
+
+<script>
+	// Intersection Observer for service cards animation
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach((entry) => {
+			if (entry.isIntersecting) {
+				entry.target.style.opacity = '1';
+				entry.target.style.animation = 'slide-up 0.6s ease-out forwards';
+			}
+		});
+	}, observerOptions);
+
+	document.querySelectorAll('.service-card').forEach((card) => {
+		observer.observe(card);
+	});
+</script>

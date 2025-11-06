@@ -1,0 +1,160 @@
+---
+const plants = [
+	{
+		name: "Monstera Deliciosa",
+		price: "$89",
+		image: "https://images.pexels.com/photos/6208086/pexels-photo-6208086.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+		description: "The iconic split-leaf beauty that brings tropical vibes to any space",
+		care: "Low to medium light, water weekly"
+	},
+	{
+		name: "Fiddle Leaf Fig",
+		price: "$125",
+		image: "https://images.pexels.com/photos/6208087/pexels-photo-6208087.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+		description: "A statement plant with large, glossy leaves perfect for modern interiors",
+		care: "Bright indirect light, water when dry"
+	},
+	{
+		name: "Snake Plant",
+		price: "$45",
+		image: "https://images.pexels.com/photos/4751978/pexels-photo-4751978.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+		description: "Nearly indestructible and perfect for beginners or busy lifestyles",
+		care: "Low light tolerant, water monthly"
+	},
+	{
+		name: "Rubber Tree",
+		price: "$75",
+		image: "https://images.pexels.com/photos/7084308/pexels-photo-7084308.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+		description: "Glossy burgundy leaves that add sophistication to any room",
+		care: "Medium light, water when topsoil is dry"
+	},
+	{
+		name: "Peace Lily",
+		price: "$55",
+		image: "https://images.pexels.com/photos/4503821/pexels-photo-4503821.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+		description: "Elegant white blooms and air-purifying qualities make this a favorite",
+		care: "Low to medium light, keep soil moist"
+	},
+	{
+		name: "Pothos",
+		price: "$35",
+		image: "https://images.pexels.com/photos/6208092/pexels-photo-6208092.jpeg?auto=compress&cs=tinysrgb&w=600&h=600&fit=crop",
+		description: "Trailing vines perfect for hanging baskets or climbing supports",
+		care: "Low to bright light, water when dry"
+	}
+];
+---
+
+<section id="plants" class="py-20 bg-gradient-to-b from-sage-50 to-white">
+	<div class="max-w-7xl mx-auto px-6">
+		<div class="text-center mb-16">
+			<h2 class="text-4xl md:text-5xl font-bold text-forest-900 mb-6 font-playfair">
+				Featured Plants
+			</h2>
+			<p class="text-xl text-forest-700 max-w-3xl mx-auto leading-relaxed">
+				Discover our carefully curated collection of premium plants, each selected for their beauty, resilience, and ability to transform your living space
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+			{plants.map((plant, index) => (
+				<div class="group bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 overflow-hidden plant-card" style={`animation-delay: ${index * 100}ms`}>
+					<div class="relative overflow-hidden">
+						<img 
+							src={plant.image} 
+							alt={plant.name}
+							class="w-full h-64 object-cover group-hover:scale-110 transition-transform duration-700"
+						/>
+						<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+						<div class="absolute top-4 right-4">
+							<button 
+								data-name="favorite-plant-button" 
+								data-description="Add this plant to favorites"
+								class="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors duration-300 group/heart"
+							>
+								<svg class="w-5 h-5 text-sage-600 group-hover/heart:text-red-500 transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+								</svg>
+							</button>
+						</div>
+					</div>
+					<div class="p-6">
+						<div class="flex justify-between items-start mb-3">
+							<h3 class="text-xl font-semibold text-forest-900 font-playfair">{plant.name}</h3>
+							<span class="text-2xl font-bold text-emerald-600">{plant.price}</span>
+						</div>
+						<p class="text-forest-700 mb-4 leading-relaxed">{plant.description}</p>
+						<div class="flex items-center text-sm text-sage-600 mb-4">
+							<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+							</svg>
+							<span>{plant.care}</span>
+						</div>
+						<button 
+							data-name="add-to-cart-button" 
+							data-description="Add this plant to shopping cart"
+							class="w-full bg-gradient-to-r from-emerald-500 to-sage-600 text-white py-3 rounded-xl font-semibold hover:from-emerald-600 hover:to-sage-700 transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2"
+						>
+							<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-2.5 5M7 13l2.5 5m6-5v6a2 2 0 11-4 0v-6m4 0V9a2 2 0 10-4 0v4.01"></path>
+							</svg>
+							<span>Add to Cart</span>
+						</button>
+					</div>
+				</div>
+			))}
+		</div>
+
+		<div class="text-center mt-12">
+			<button 
+				data-name="view-all-plants-button" 
+				data-description="Navigate to view all available plants"
+				class="group bg-transparent border-2 border-emerald-500 text-emerald-600 px-8 py-4 rounded-full font-semibold text-lg hover:bg-emerald-500 hover:text-white transition-all duration-300 transform hover:scale-105 flex items-center space-x-2 mx-auto"
+			>
+				<span>View All Plants</span>
+				<svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+				</svg>
+			</button>
+		</div>
+	</div>
+</section>
+
+<style>
+	@keyframes slide-up {
+		0% {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	
+	.plant-card {
+		animation: slide-up 0.6s ease-out forwards;
+		opacity: 0;
+	}
+</style>
+
+<script>
+	// Intersection Observer for plant cards animation
+	const observerOptions = {
+		threshold: 0.1,
+		rootMargin: '0px 0px -50px 0px'
+	};
+
+	const observer = new IntersectionObserver((entries) => {
+		entries.forEach((entry) => {
+			if (entry.isIntersecting) {
+				entry.target.style.opacity = '1';
+				entry.target.style.animation = 'slide-up 0.6s ease-out forwards';
+			}
+		});
+	}, observerOptions);
+
+	document.querySelectorAll('.plant-card').forEach((card) => {
+		observer.observe(card);
+	});
+</script>

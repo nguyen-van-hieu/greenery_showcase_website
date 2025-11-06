@@ -1,0 +1,131 @@
+---
+---
+
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+	<!-- Background with parallax effect -->
+	<div class="absolute inset-0 z-0">
+		<div class="absolute inset-0 bg-gradient-to-br from-emerald-900/20 via-sage-800/30 to-forest-900/40 z-10"></div>
+		<img 
+			src="https://images.pexels.com/photos/1072824/pexels-photo-1072824.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" 
+			alt="Lush tropical plants in natural lighting"
+			class="w-full h-full object-cover scale-110 animate-slow-zoom"
+		/>
+	</div>
+	
+	<!-- Floating elements -->
+	<div class="absolute inset-0 z-20 pointer-events-none">
+		<div class="floating-leaf absolute top-20 left-10 w-8 h-8 opacity-30">
+			<svg viewBox="0 0 24 24" fill="currentColor" class="text-emerald-400">
+				<path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+			</svg>
+		</div>
+		<div class="floating-leaf absolute top-40 right-20 w-6 h-6 opacity-20 animation-delay-1000">
+			<svg viewBox="0 0 24 24" fill="currentColor" class="text-sage-500">
+				<path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+			</svg>
+		</div>
+		<div class="floating-leaf absolute bottom-32 left-1/4 w-10 h-10 opacity-25 animation-delay-2000">
+			<svg viewBox="0 0 24 24" fill="currentColor" class="text-emerald-300">
+				<path d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/>
+			</svg>
+		</div>
+	</div>
+
+	<!-- Content -->
+	<div class="relative z-30 text-center px-6 max-w-5xl mx-auto">
+		<div class="animate-fade-in-up">
+			<h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 font-playfair leading-tight">
+				Verdant
+				<span class="block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-sage-300 to-emerald-500 animate-gradient">
+					Gardens
+				</span>
+			</h1>
+			<p class="text-xl md:text-2xl text-sage-100 mb-8 max-w-3xl mx-auto leading-relaxed font-light">
+				Transform your space into a living sanctuary with our curated collection of premium plants and expert care services
+			</p>
+			<div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+				<button 
+					data-name="explore-plants-button" 
+					data-description="Navigate to the featured plants section"
+					class="group bg-gradient-to-r from-emerald-500 to-sage-600 text-white px-8 py-4 rounded-full font-semibold text-lg hover:from-emerald-600 hover:to-sage-700 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl flex items-center space-x-2"
+				>
+					<span>Explore Plants</span>
+					<svg class="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+					</svg>
+				</button>
+				<button 
+					data-name="learn-more-button" 
+					data-description="Navigate to the about section to learn more"
+					class="group border-2 border-white text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white hover:text-forest-900 transition-all duration-300 transform hover:scale-105 flex items-center space-x-2"
+				>
+					<span>Learn More</span>
+					<svg class="w-5 h-5 group-hover:rotate-45 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+					</svg>
+				</button>
+			</div>
+		</div>
+		
+		<!-- Scroll indicator -->
+		<div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+			<svg class="w-6 h-6 text-white opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+				<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+			</svg>
+		</div>
+	</div>
+</section>
+
+<style>
+	@keyframes slow-zoom {
+		0% { transform: scale(1.1); }
+		100% { transform: scale(1.2); }
+	}
+	
+	@keyframes fade-in-up {
+		0% {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		100% {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+	
+	@keyframes gradient {
+		0%, 100% { background-position: 0% 50%; }
+		50% { background-position: 100% 50%; }
+	}
+	
+	@keyframes float {
+		0%, 100% { transform: translateY(0px) rotate(0deg); }
+		33% { transform: translateY(-10px) rotate(5deg); }
+		66% { transform: translateY(5px) rotate(-3deg); }
+	}
+	
+	.animate-slow-zoom {
+		animation: slow-zoom 20s ease-in-out infinite alternate;
+	}
+	
+	.animate-fade-in-up {
+		animation: fade-in-up 1s ease-out;
+	}
+	
+	.animate-gradient {
+		background-size: 200% 200%;
+		animation: gradient 3s ease infinite;
+	}
+	
+	.floating-leaf {
+		animation: float 6s ease-in-out infinite;
+	}
+	
+	.animation-delay-1000 {
+		animation-delay: 1s;
+	}
+	
+	.animation-delay-2000 {
+		animation-delay: 2s;
+	}
+</style>
